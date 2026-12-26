@@ -3,7 +3,6 @@ const getHealth = (request , response) =>{
         success: true , 
         message: "Staff-Sync API is running!",
     });
-
 };
 
 module.exports = {getHealth} ;
