@@ -17,6 +17,7 @@ import CreateOrganization from './pages/auth/CreateOrganization';
 import RegisterEmployee from './pages/auth/RegisterEmployee';
 import RegistrationPending from './pages/auth/RegistrationPending';
 
+
 import HRDashboard from './pages/hr/HRDashboard';
 import EmployeeDashboard from './pages/employee/EmployeeDashboard';
 import ManagerDashboard from './pages/manager/ManagerDashboard';
@@ -67,7 +68,7 @@ function App() {
               element={<RegisterEmployee />}
             />
             <Route
-              path="/registration-pending"
+              path="/register/pending"
               element={<RegistrationPending />}
             />
 

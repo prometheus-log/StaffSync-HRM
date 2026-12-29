@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   UserPlus,
   ArrowLeft,
@@ -17,6 +17,7 @@ import './RegisterEmployee.css';
 
 function RegisterEmployee() {
   const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
@@ -30,8 +31,8 @@ function RegisterEmployee() {
   });
 
   const [error, setError] = useState('');
-  const [message, setMessage] = useState('');
 
+  // Handle form input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -41,9 +42,9 @@ function RegisterEmployee() {
     }));
 
     setError('');
-    setMessage('');
   };
 
+  // Validate form and navigate to pending page
   const handleSubmit = (e) => {
     e.preventDefault();
 
@@ -75,11 +76,9 @@ function RegisterEmployee() {
       return;
     }
 
-    // Backend integration will be added later.
-    // Never log passwords or sensitive form information.
-    setMessage(
-      'Form validated successfully. Backend integration is pending.'
-    );
+    // Temporary frontend navigation.
+    // Backend registration API integration will be added later.
+    navigate('/register/pending');
   };
 
   return (
@@ -87,7 +86,7 @@ function RegisterEmployee() {
       <main className="register-employee-page row g-0">
 
         {/* Brand Panel */}
-        <section className="register-employee-brand col-lg-6 d-none d-lg-flex flex-column justify-content-between">
+        <section className="register-employee-brand col-md-6 d-none d-md-flex flex-column justify-content-between">
 
           <div className="register-employee-brand-top d-flex align-items-center gap-3">
             <div className="register-employee-logo">S</div>
@@ -126,7 +125,7 @@ function RegisterEmployee() {
         </section>
 
         {/* Form Panel */}
-        <section className="register-employee-main col-12 col-lg-6 d-flex flex-column align-items-center">
+        <section className="register-employee-main col-12 col-md-6 d-flex flex-column align-items-center">
 
           {/* Top Navigation */}
           <div className="register-employee-topbar d-flex align-items-center justify-content-between w-100">
@@ -360,15 +359,6 @@ function RegisterEmployee() {
                   role="alert"
                 >
                   {error}
-                </p>
-              )}
-
-              {message && (
-                <p
-                  className="register-employee-success"
-                  role="status"
-                >
-                  {message}
                 </p>
               )}
 
