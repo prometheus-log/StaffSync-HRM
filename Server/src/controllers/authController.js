@@ -11,6 +11,8 @@ const Organization = require("../models/Organization");
 // Bcrypt password hashing aur password verification ke liye use hota hai.
 const bcrypt = require("bcrypt");
 
+//For token generation use JWT
+const JWT = require("jsonwebtoken");
 
 // Organization registration controller
 // Ye function tab execute hoga jab POST /api/auth/organization request aayegi.
@@ -179,6 +181,87 @@ const registerOrganization = async (request, response) => {
 };
 
 
+const login = async (request , response) => {
+    try{
+        const {email , password} = request.body;
+
+        if(!email || !password){
+            return response.status(400).json({
+                message:"Email and password are required ",
+            });
+        }
+        
+        //Now we check ki kya  user ke credentials shi hai ya galat 
+        const user = await User.findOne({email:email.trim().toLowerCase()});
+
+        if(!user){
+            return response.status(401).json({
+                message:"Invalid Email or Password!",
+            });
+        }
+        
+        //Now if user is  there means we got the user and his email is right now we check the password 
+
+        const isPassValid = await bcrypt.compare(password , user.password);
+
+        if(!isPassValid){
+            return response.status(401).json({
+                message:"Invalid Email or Password!",
+            });
+        }
+
+        const token = JWT.sign(
+            {
+
+                id:user._id,  //Identifies which user logged in.
+                role:user.role, //Tells us whether the user is HR, Team Manager or Employee
+                organization:user.organization,
+            }, //First object is  known as JWT Payload .Contains information about the user that we want to associate with the token 
+
+            process.env.JWT_SECRET,
+            {
+                expiresIn:"1d"
+            }
+        );
+
+        return response.status(200).json({
+            message:"Login Succesful!",
+            token,
+            user:{
+                id:user._id,
+                name:user.name,
+                email:user.email,
+                role:user.role,
+                organization:user.organization,
+            },
+        });
+    }catch(err){
+        return response.status(500).json({
+            message:"Server Error!",
+            error:err.message,
+        })
+    }
+
+}
+
+const getCurrentUser = async (request , response) => {
+    try{
+        return response.status(200).json({
+            message:"User request fetched Succesfully!",
+            user:request.user,
+        });
+
+    }catch(err){
+        return response.status(500).json({
+            message:"Server Error!",
+            error:err.message,
+        });
+    }
+};
+
+
+
+
 // Controller ko export kar rahe hain
 // taaki authRoutes.js mein import karke use kar sakein.
-module.exports = { registerOrganization };
+module.exports = { registerOrganization , login , getCurrentUser };

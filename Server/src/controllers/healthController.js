@@ -5,4 +5,4 @@ const getHealth = (request , response) =>{
     });
 };
 
-module.exports = {getHealth} ;
+module.exports = {getHealth} ; 
