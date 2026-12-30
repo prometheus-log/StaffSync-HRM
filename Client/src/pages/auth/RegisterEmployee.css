@@ -1,0 +1,449 @@
+
+/* Main wrapper */
+
+.register-employee-wrapper {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* Main page layout */
+
+.register-employee-page {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Brand panel */
+
+.register-employee-brand {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+  padding: 42px 55px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.register-employee-brand::after {
+  content: '';
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  right: -285px;
+  top: 17%;
+
+  box-shadow:
+    0 0 0 45px rgba(255, 255, 255, 0.025),
+    0 0 0 90px rgba(255, 255, 255, 0.02);
+}
+
+.register-employee-brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+.register-employee-brand-top {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.register-employee-logo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.register-employee-brand-content {
+  max-width: 440px;
+  margin: 55px 0;
+}
+
+.register-employee-brand .eyebrow {
+  color: #e58b5c;
+}
+
+.register-employee-brand-content h1 {
+  margin: 17px 0;
+  font-size: clamp(43px, 5vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  font-weight: 700;
+}
+
+.register-employee-brand-content h1 span {
+  color: #e58b5c;
+}
+
+.register-employee-description {
+  max-width: 390px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.register-employee-highlight {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+}
+
+.register-employee-highlight svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.register-employee-brand-footer {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* Main form panel */
+
+.register-employee-main {
+  height: 100%;
+  min-height: 0;
+  padding: 30px 55px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Custom scrollbar */
+
+.register-employee-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.register-employee-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.register-employee-main::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+.register-employee-main::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Top navigation */
+
+.register-employee-back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.register-employee-back:hover {
+  color: var(--accent);
+}
+
+/* Registration content */
+
+.register-employee-content {
+  max-width: 460px;
+  margin: 38px auto;
+}
+
+/* Form heading */
+
+.register-employee-heading {
+  margin-bottom: 27px;
+}
+
+.register-employee-heading-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.register-employee-heading .eyebrow {
+  margin-bottom: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.register-employee-heading h2 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+
+.register-employee-heading > p:last-child {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Form sections */
+
+.register-employee-section-heading {
+  margin: 25px 0 17px;
+}
+
+.register-employee-section-heading span {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.register-employee-section-heading h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.register-employee-section-heading.account-section-heading {
+  margin-top: 32px;
+}
+
+/* Form fields */
+
+.register-employee-form-group {
+  margin-bottom: 17px;
+}
+
+.register-employee-form-group .form-label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.register-employee-form-group .form-control {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--input-bg);
+  color: var(--text);
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.register-employee-form-group .form-control::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.register-employee-form-group .form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 119, 69, 0.1);
+}
+
+.register-employee-field-hint {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Password fields */
+
+.register-employee-password-field {
+  position: relative;
+}
+
+.register-employee-password-field .form-control {
+  padding-right: 45px;
+}
+
+.register-employee-password-field button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.register-employee-password-field button:hover {
+  color: var(--accent);
+}
+
+.register-employee-password-field button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Form feedback */
+
+.register-employee-error,
+.register-employee-success {
+  margin: 5px 0 15px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.register-employee-error {
+  color: #dc5555;
+}
+
+.register-employee-success {
+  color: #26966a;
+}
+
+/* Submit button */
+
+.register-employee-submit {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.register-employee-submit:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.register-employee-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Login link */
+
+.register-employee-login-link {
+  margin-top: 23px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.register-employee-login-link a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.register-employee-login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Approval information */
+
+.register-employee-approval {
+  margin-top: 23px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.register-employee-approval svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--accent);
+}
+
+.register-employee-approval p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Bottom footer */
+
+.register-employee-bottom {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+  .register-employee-brand {
+    padding: 35px;
+  }
+
+  .register-employee-main {
+    padding: 30px 35px;
+  }
+
+  .register-employee-brand-content h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .register-employee-main {
+    padding: 25px 22px;
+  }
+
+  .register-employee-content {
+    max-width: 500px;
+    margin: 35px auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .register-employee-heading h2 {
+    font-size: 25px;
+  }
+
+  .register-employee-bottom {
+    font-size: 9px;
+  }
+}

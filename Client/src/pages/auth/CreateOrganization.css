@@ -1,0 +1,425 @@
+
+.create-org-wrapper {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Main page layout */
+
+.create-org-page {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Brand panel */
+
+.create-org-brand {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  min-height: 0;
+  padding: 42px 55px;
+  background: var(--navy);
+  color: #ffffff;
+}
+
+.create-org-brand::after {
+  content: '';
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 50%;
+  right: -285px;
+  top: 17%;
+
+  box-shadow:
+    0 0 0 45px rgba(255, 255, 255, 0.025),
+    0 0 0 90px rgba(255, 255, 255, 0.02);
+}
+
+.create-org-brand > * {
+  position: relative;
+  z-index: 1;
+}
+
+.create-org-brand-top {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.create-org-logo {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: var(--accent);
+  color: white;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.create-org-brand-content {
+  max-width: 440px;
+  margin: 55px 0;
+}
+
+.create-org-brand .eyebrow {
+  color: #e58b5c;
+}
+
+.create-org-brand-content h1 {
+  margin: 17px 0;
+  font-size: clamp(43px, 5vw, 64px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  font-weight: 700;
+}
+
+.create-org-brand-content h1 span {
+  color: #e58b5c;
+}
+
+.create-org-description {
+  max-width: 390px;
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.68);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.create-org-highlight {
+  margin-top: 32px;
+  padding: 13px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.045);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 13px;
+}
+
+.create-org-highlight svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.create-org-brand-footer {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* Main form panel */
+
+.create-org-main {
+  height: 100%;
+  min-height: 0;
+  padding: 30px 55px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+/* Custom scrollbar - Chrome / Edge */
+
+.create-org-main::-webkit-scrollbar {
+  width: 6px;
+}
+
+.create-org-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.create-org-main::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+.create-org-main::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Top navigation */
+
+.create-org-back {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.create-org-back:hover {
+  color: var(--accent);
+}
+
+.create-org-content {
+  max-width: 460px;
+  margin: 38px auto;
+}
+
+.create-org-heading {
+  margin-bottom: 27px;
+}
+
+.create-org-heading-icon {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--accent);
+}
+
+.create-org-heading .eyebrow {
+  margin-bottom: 9px;
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.create-org-heading h2 {
+  margin: 0;
+  font-size: 30px;
+  letter-spacing: -1px;
+  font-weight: 700;
+}
+
+.create-org-heading > p:last-child {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* Form sections */
+
+.form-section-heading {
+  margin: 25px 0 17px;
+}
+
+.form-section-heading span {
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--surface-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.form-section-heading h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.account-section-heading {
+  margin-top: 32px;
+}
+
+/* Form input fields */
+
+.org-form-group {
+  margin-bottom: 17px;
+}
+
+.org-form-group label {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Bootstrap form-control and form-select customization */
+
+.org-form-group .form-control,
+.org-form-group .form-select {
+  width: 100%;
+  height: 45px;
+  padding: 0 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  background-color: var(--input-bg);
+  color: var(--text);
+  font-size: 13px;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.org-form-group .form-control::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+
+.org-form-group .form-control:focus,
+.org-form-group .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 119, 69, 0.1);
+}
+
+.org-form-group .form-select {
+  cursor: pointer;
+}
+
+/* Password fields */
+
+.org-password-field {
+  position: relative;
+}
+
+.org-password-field .form-control {
+  padding-right: 45px;
+}
+
+.org-password-field button {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.org-password-field button:hover {
+  color: var(--accent);
+}
+
+/* Form feedback */
+
+.org-form-error,
+.org-form-success {
+  margin: 5px 0 15px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.org-form-error {
+  color: #dc5555;
+}
+
+.org-form-success {
+  color: #26966a;
+}
+
+/* Submit button */
+
+.create-org-submit {
+  width: 100%;
+  height: 48px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.create-org-submit:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.create-org-submit:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Login link */
+
+.create-org-login-link {
+  margin-top: 23px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.create-org-login-link a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.create-org-login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Bottom footer */
+
+.create-org-bottom {
+  margin-top: auto;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1050px) {
+  .create-org-brand {
+    padding: 35px;
+  }
+
+  .create-org-main {
+    padding: 30px 35px;
+  }
+
+  .create-org-brand-content h1 {
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 800px) {
+  .create-org-page {
+    grid-template-columns: 1fr;
+  }
+
+  .create-org-brand {
+    display: none;
+  }
+
+  .create-org-main {
+    padding: 25px 22px;
+  }
+
+  .create-org-content {
+    max-width: 500px;
+    margin: 35px auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .create-org-heading h2 {
+    font-size: 25px;
+  }
+
+  .create-org-bottom {
+    font-size: 9px;
+  }
+}
