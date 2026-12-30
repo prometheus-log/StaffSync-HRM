@@ -1,9 +1,9 @@
 
 import { useEffect, useState } from 'react';
-import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Outlet, useNavigate } from 'react-router-dom';
 import { Menu, Bell } from 'lucide-react';
 
-import { useAuth } from '../context/AuthContext.jsx';
+import { useAuth } from '../context/useAuth.js';
 import ThemeToggle from '../components/common/ThemeToggle.jsx';
 import Sidebar from './Sidebar.jsx';
 
@@ -12,21 +12,14 @@ import './DashboardLayout.css';
 const roleLabels = {
   HIRING_MANAGER: 'HR Administrator',
   EMPLOYEE: 'Employee',
-  MANAGER: 'Manager',
+  TEAM_MANAGER: 'Manager',
 };
 
 function DashboardLayout() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
-
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
-
-  // Close mobile navigation whenever the route changes.
-  useEffect(() => {
-    setMobileSidebarOpen(false);
-  }, [location.pathname]);
 
   // Close mobile navigation when switching to a desktop viewport.
   useEffect(() => {
@@ -51,7 +44,6 @@ function DashboardLayout() {
   };
 
   const displayName = user?.name || user?.fullName || 'StaffSync User';
-  const displayEmail = user?.email || '';
   const roleLabel = roleLabels[user?.role] || 'Team Member';
 
   const userInitial = displayName.trim().charAt(0).toUpperCase() || 'S';

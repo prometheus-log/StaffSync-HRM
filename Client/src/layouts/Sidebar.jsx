@@ -23,7 +23,7 @@ const navigationByRole = {
     { label: 'Dashboard', icon: LayoutDashboard, path: '/hr/dashboard' },
     { label: 'Employees', icon: Users },
     { label: 'Leave Requests', icon: ClipboardList },
-    { label: 'Attendance', icon: CalendarDays },
+    { label: 'Attendance', icon: CalendarDays, path: '/hr/attendance' },
     { label: 'Announcements', icon: Megaphone },
     { label: 'Training', icon: GraduationCap },
     { label: 'Settings', icon: Settings },
@@ -32,13 +32,13 @@ const navigationByRole = {
   EMPLOYEE: [
     { label: 'Dashboard', icon: LayoutDashboard, path: '/employee/dashboard' },
     { label: 'My Profile', icon: UserRound },
-    { label: 'My Attendance', icon: CalendarDays },
+    { label: 'My Attendance', icon: CalendarDays, path: '/employee/attendance' },
     { label: 'Leave Requests', icon: ClipboardList },
     { label: 'Announcements', icon: Megaphone },
     { label: 'Training', icon: GraduationCap },
   ],
 
-  MANAGER: [
+  TEAM_MANAGER: [
     { label: 'Dashboard', icon: LayoutDashboard, path: '/manager/dashboard' },
     { label: 'My Team', icon: Users },
     { label: 'Leave Requests', icon: ClipboardList },

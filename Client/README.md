@@ -1,16 +1,16 @@
-# React + Vite
+# StaffSync Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Run locally
 
-Currently, two official plugins are available:
+1. Configure and start the backend from `Server/` (`npm install`, then `npm run dev`). The backend needs a MongoDB replica set for organization registration.
+2. From `Client/`, run `npm install` and `npm run dev`.
+3. If the backend is not at `http://localhost:5000/api`, set `VITE_API_BASE_URL` to the API base URL (including `/api`) in `Client/.env`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Attendance demo flow
 
-## React Compiler
+1. Create an organization. Set its workday start/end times and save the generated company code.
+2. Register an employee request using that company code.
+3. Sign in as HR and open **Attendance**. Approve the employee request, then refresh today's attendance.
+4. Sign in as the approved employee, open **My Attendance**, and check in. Refresh to see the attendance history.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+The HR attendance page calls `GET /api/attendance/today`; absent marking is triggered when HR fetches today's attendance after the organization's configured end time on a working day.

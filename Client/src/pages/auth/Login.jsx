@@ -13,11 +13,11 @@ import {
   CalendarDays,
 } from 'lucide-react';
 
-import { useTheme } from '../../context/ThemeContext.jsx';
-import { useAuth } from '../../context/AuthContext.jsx';
+import { useTheme } from '../../context/useTheme.js';
+import { useAuth } from '../../context/useAuth.js';
 import { loginUser } from '../../services/authService.js';
 
-import './Login.css';
+import './login.css';
 
 function Login() {
   const { theme, toggleTheme } = useTheme();
@@ -64,14 +64,14 @@ function Login() {
 
       switch (role) {
         case 'HIRING_MANAGER':
-          dashboardPath = '/hr/dashboard';
+          dashboardPath = '/hr/attendance';
           break;
 
         case 'EMPLOYEE':
-          dashboardPath = '/employee/dashboard';
+          dashboardPath = '/employee/attendance';
           break;
 
-        case 'MANAGER':
+        case 'TEAM_MANAGER':
           dashboardPath = '/manager/dashboard';
           break;
 

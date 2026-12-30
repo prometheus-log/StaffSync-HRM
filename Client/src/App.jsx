@@ -20,7 +20,9 @@ import RegisterEmployee from './pages/auth/RegisterEmployee';
 import RegistrationPending from './pages/auth/RegistrationPending';
 
 import HRDashboard from './pages/hr/HRDashboard';
+import HRAttendance from './pages/hr/Attendance';
 import EmployeeDashboard from './pages/employee/EmployeeDashboard';
+import EmployeeAttendance from './pages/employee/Attendance';
 import ManagerDashboard from './pages/manager/ManagerDashboard';
 
 import DashboardLayout from './layouts/DashboardLayout.jsx';
@@ -34,6 +36,8 @@ function App() {
   const previousPath = useRef(location.pathname);
 
   const currentPath = location.pathname;
+  // Keep the existing route-transition direction behavior.
+  // eslint-disable-next-line react-hooks/refs
   const oldPath = previousPath.current;
 
   const registrationSubPages = [
@@ -83,6 +87,7 @@ function App() {
             >
               <Route element={<DashboardLayout />}>
                 <Route path="/hr/dashboard" element={<HRDashboard />} />
+                <Route path="/hr/attendance" element={<HRAttendance />} />
               </Route>
             </Route>
 
@@ -93,11 +98,15 @@ function App() {
                   path="/employee/dashboard"
                   element={<EmployeeDashboard />}
                 />
+                <Route
+                  path="/employee/attendance"
+                  element={<EmployeeAttendance />}
+                />
               </Route>
             </Route>
 
             {/* Manager Dashboard */}
-            <Route element={<ProtectedRoute allowedRoles={["MANAGER"]} />}>
+            <Route element={<ProtectedRoute allowedRoles={["TEAM_MANAGER"]} />}>
               <Route element={<DashboardLayout />}>
                 <Route
                   path="/manager/dashboard"

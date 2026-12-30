@@ -9,7 +9,7 @@ import {
   ShieldCheck
 } from 'lucide-react';
 
-import { useTheme } from '../../context/ThemeContext.jsx';
+import { useTheme } from '../../context/useTheme.js';
 import './Register.css';
 
 function Register() {
