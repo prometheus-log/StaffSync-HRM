@@ -1,0 +1,27 @@
+
+import { Navigate, Outlet } from 'react-router-dom';
+import { useAuth } from '../../context/AuthContext.jsx';
+
+function PublicRoute() {
+  const { isAuthenticated, user } = useAuth();
+
+  if (isAuthenticated) {
+    switch (user?.role) {
+      case 'HIRING_MANAGER':
+        return <Navigate to="/hr/dashboard" replace />;
+
+      case 'EMPLOYEE':
+        return <Navigate to="/employee/dashboard" replace />;
+
+      case 'MANAGER':
+        return <Navigate to="/manager/dashboard" replace />;
+
+      default:
+        return <Navigate to="/login" replace />;
+    }
+  }
+
+  return <Outlet />;
+}
+
+export default PublicRoute;

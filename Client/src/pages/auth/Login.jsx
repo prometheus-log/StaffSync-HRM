@@ -1,5 +1,7 @@
 
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+
 import {
   Sun,
   Moon,
@@ -8,29 +10,100 @@ import {
   ArrowRight,
   ShieldCheck,
   Users,
-  CalendarDays
+  CalendarDays,
 } from 'lucide-react';
 
 import { useTheme } from '../../context/ThemeContext.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
+import { loginUser } from '../../services/authService.js';
+
 import './Login.css';
 
 function Login() {
   const { theme, toggleTheme } = useTheme();
+  const { login } = useAuth();
+
+  const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  const handleSubmit = (e) => {
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log('Login form submitted:', email);
-    // Backend authentication will be connected later.
+
+    setError('');
+
+    if (!email.trim() || !password) {
+      setError('Please enter your email and password.');
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      const data = await loginUser({
+        email: email.trim().toLowerCase(),
+        password,
+      });
+
+      // Validate backend response
+      if (!data?.token || !data?.user) {
+        throw new Error(
+          'Invalid response received from the server.'
+        );
+      }
+
+      const { role } = data.user;
+
+      // Determine dashboard based on backend role
+      let dashboardPath;
+
+      switch (role) {
+        case 'HIRING_MANAGER':
+          dashboardPath = '/hr/dashboard';
+          break;
+
+        case 'EMPLOYEE':
+          dashboardPath = '/employee/dashboard';
+          break;
+
+        case 'MANAGER':
+          dashboardPath = '/manager/dashboard';
+          break;
+
+        default:
+          throw new Error(
+            `Unsupported user role: ${role}`
+          );
+      }
+
+      // Update global authentication state
+      login(data.token, data.user);
+
+      // Navigate to the appropriate dashboard
+      navigate(dashboardPath, { replace: true });
+
+    } catch (err) {
+      const errorMessage =
+        err.response?.data?.message ||
+        err.message ||
+        'Unable to login. Please try again.';
+
+      setError(errorMessage);
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
     <main className="login-page">
 
-      {/* Brand panel */}
+      {/* Brand Panel */}
       <section className="login-brand">
 
         <div className="brand-top">
@@ -39,7 +112,10 @@ function Login() {
         </div>
 
         <div className="brand-content">
-          <p className="eyebrow">PEOPLE. PROCESSES. PROGRESS.</p>
+
+          <p className="eyebrow">
+            PEOPLE. PROCESSES. PROGRESS.
+          </p>
 
           <h1>
             Better work
@@ -56,6 +132,7 @@ function Login() {
           </p>
 
           <div className="brand-features">
+
             <div>
               <Users size={18} />
               <span>People management</span>
@@ -70,6 +147,7 @@ function Login() {
               <ShieldCheck size={18} />
               <span>Organized workflows</span>
             </div>
+
           </div>
         </div>
 
@@ -80,11 +158,14 @@ function Login() {
 
       </section>
 
-      {/* Login panel */}
+      {/* Login Panel */}
       <section className="login-main">
 
         <div className="login-topbar">
-          <span className="mobile-brand">StaffSync</span>
+
+          <span className="mobile-brand">
+            StaffSync
+          </span>
 
           <button
             className="theme-toggle"
@@ -97,52 +178,86 @@ function Login() {
             ) : (
               <Sun size={18} />
             )}
-            <span>{theme === 'light' ? 'Dark mode' : 'Light mode'}</span>
+
+            <span>
+              {theme === 'light' ? 'Dark mode' : 'Light mode'}
+            </span>
           </button>
+
         </div>
 
         <div className="login-content">
 
           <div className="login-heading">
-            <p className="eyebrow">YOUR WORKSPACE AWAITS</p>
+
+            <p className="eyebrow">
+              YOUR WORKSPACE AWAITS
+            </p>
+
             <h2>Welcome back.</h2>
-            <p>Enter your credentials to access your account.</p>
+
+            <p>
+              Enter your credentials to access your account.
+            </p>
+
           </div>
 
           <form onSubmit={handleSubmit}>
 
+            {/* Email */}
             <div className="form-field">
-              <label htmlFor="email">Work email</label>
+
+              <label htmlFor="email">
+                Work email
+              </label>
 
               <input
                 id="email"
                 type="email"
                 placeholder="name@company.com"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  setError('');
+                }}
+                autoComplete="email"
                 required
               />
+
             </div>
 
+            {/* Password */}
             <div className="form-field">
+
               <div className="password-label">
-                <label htmlFor="password">Password</label>
+
+                <label htmlFor="password">
+                  Password
+                </label>
+
               </div>
 
               <div className="password-wrapper">
+
                 <input
                   id="password"
                   type={showPassword ? 'text' : 'password'}
                   placeholder="Enter your password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    setError('');
+                  }}
+                  autoComplete="current-password"
                   required
                 />
 
                 <button
                   type="button"
                   className="password-toggle"
-                  onClick={() => setShowPassword(!showPassword)}
+                  onClick={() =>
+                    setShowPassword((prev) => !prev)
+                  }
                   aria-label="Toggle password visibility"
                 >
                   {showPassword ? (
@@ -151,23 +266,56 @@ function Login() {
                     <Eye size={18} />
                   )}
                 </button>
+
               </div>
+
             </div>
 
+            {/* Login Error */}
+            {error && (
+              <div
+                className="alert alert-danger py-2 mb-3"
+                role="alert"
+              >
+                {error}
+              </div>
+            )}
+
+            {/* Login Options */}
             <div className="login-options">
+
               <label className="remember-option">
+
                 <input type="checkbox" />
+
                 <span>Remember me</span>
+
               </label>
 
-              <a href="#" onClick={(e) => e.preventDefault()}>
+              <a
+                href="#"
+                onClick={(e) => e.preventDefault()}
+              >
                 Forgot password?
               </a>
+
             </div>
 
-            <button type="submit" className="login-button">
-              <span>Sign in to workspace</span>
-              <ArrowRight size={18} />
+            {/* Submit Button */}
+            <button
+              type="submit"
+              className="login-button"
+              disabled={loading}
+            >
+
+              <span>
+                {loading
+                  ? 'Signing in...'
+                  : 'Sign in to workspace'}
+              </span>
+
+              {!loading && <ArrowRight size={18} />}
+
             </button>
 
           </form>
@@ -178,7 +326,10 @@ function Login() {
 
           <p className="login-help">
             Having trouble accessing your account?
-            <a href="mailto:support@example.com"> Contact support</a>
+
+            <a href="mailto:support@example.com">
+              {' '}Contact support
+            </a>
           </p>
 
         </div>
@@ -189,6 +340,7 @@ function Login() {
         </div>
 
       </section>
+
     </main>
   );
 }
