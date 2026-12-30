@@ -39,7 +39,8 @@
 
 /* Header Buttons */
 .dashboard-icon-button,
-.dashboard-mobile-menu {
+.dashboard-mobile-menu,
+.dashboard-back-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -53,7 +54,8 @@
 }
 
 .dashboard-icon-button:hover,
-.dashboard-mobile-menu:hover {
+.dashboard-mobile-menu:hover,
+.dashboard-back-button:hover {
   color: #e97932;
   background: var(--dashboard-hover, #f5f6f9);
   border-color: var(--dashboard-border, #e8ebf0);

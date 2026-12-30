@@ -12,7 +12,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
-import { useTheme } from '../../context/ThemeContext.jsx';
+import { useTheme } from '../../context/useTheme.js';
+import { registerOrganization } from '../../services/authService.js';
 import './CreateOrganization.css';
 
 function CreateOrganization() {
@@ -30,10 +31,14 @@ function CreateOrganization() {
     workEmail: '',
     password: '',
     confirmPassword: '',
+    startTime: '',
+    endTime: '',
   });
 
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [companyCode, setCompanyCode] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -47,7 +52,7 @@ function CreateOrganization() {
     setMessage('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (formData.password !== formData.confirmPassword) {
@@ -60,10 +65,38 @@ function CreateOrganization() {
       return;
     }
 
-    // Backend integration will be added later.
-    setMessage('Form validation successful. Backend integration is pending.');
+    if (formData.startTime >= formData.endTime) {
+      setError('Workday end time must be later than its start time.');
+      return;
+    }
 
-    console.log('Organization form data:', formData);
+    setIsSubmitting(true);
+    setError('');
+    setMessage('');
+
+    try {
+      const result = await registerOrganization({
+        name: formData.fullName.trim(),
+        companyName: formData.organizationName.trim(),
+        email: formData.workEmail.trim().toLowerCase(),
+        password: formData.password,
+        workingHours: {
+          startTime: formData.startTime,
+          endTime: formData.endTime,
+        },
+      });
+
+      setCompanyCode(result.organization.companyCode);
+      setMessage(result.message || 'Organization created successfully.');
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.message ||
+          requestError.message ||
+          'Unable to create the organization.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -191,6 +224,37 @@ function CreateOrganization() {
                   onChange={handleChange}
                   required
                 />
+              </div>
+
+              <div className="org-form-row row g-3">
+                <div className="org-form-group col-12 col-sm-6 mb-0">
+                  <label className="form-label" htmlFor="startTime">
+                    Workday starts
+                  </label>
+                  <input
+                    className="form-control"
+                    id="startTime"
+                    type="time"
+                    name="startTime"
+                    value={formData.startTime}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+                <div className="org-form-group col-12 col-sm-6 mb-0">
+                  <label className="form-label" htmlFor="endTime">
+                    Workday ends
+                  </label>
+                  <input
+                    className="form-control"
+                    id="endTime"
+                    type="time"
+                    name="endTime"
+                    value={formData.endTime}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
               </div>
 
               <div className="org-form-row row g-3">
@@ -356,9 +420,18 @@ function CreateOrganization() {
               {message && (
                 <p className="org-form-success">{message}</p>
               )}
+              {companyCode && (
+                <p className="org-form-success" role="status">
+                  Share this company code with employees: <strong>{companyCode}</strong>
+                </p>
+              )}
 
-              <button type="submit" className="create-org-submit btn">
-                Create organization
+              <button
+                type="submit"
+                className="create-org-submit btn"
+                disabled={isSubmitting || Boolean(companyCode)}
+              >
+                {isSubmitting ? 'Creating organization...' : 'Create organization'}
                 <ArrowRight size={18} />
               </button>
 

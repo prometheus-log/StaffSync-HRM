@@ -12,7 +12,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 
-import { useTheme } from '../../context/ThemeContext.jsx';
+import { useTheme } from '../../context/useTheme.js';
+import { registerEmployee } from '../../services/authService.js';
 import './RegisterEmployee.css';
 
 function RegisterEmployee() {
@@ -31,6 +32,7 @@ function RegisterEmployee() {
   });
 
   const [error, setError] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Handle form input changes
   const handleChange = (e) => {
@@ -45,7 +47,7 @@ function RegisterEmployee() {
   };
 
   // Validate form and navigate to pending page
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (
@@ -76,9 +78,28 @@ function RegisterEmployee() {
       return;
     }
 
-    // Temporary frontend navigation.
-    // Backend registration API integration will be added later.
-    navigate('/register/pending');
+    setIsSubmitting(true);
+    try {
+      const result = await registerEmployee({
+        name: formData.fullName.trim(),
+        email: formData.workEmail.trim().toLowerCase(),
+        password: formData.password,
+        companyCode: formData.companyCode.trim().toUpperCase(),
+      });
+
+      navigate('/register/pending', {
+        replace: true,
+        state: { message: result.message },
+      });
+    } catch (requestError) {
+      setError(
+        requestError.response?.data?.message ||
+          requestError.message ||
+          'Unable to submit your registration request.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -366,8 +387,9 @@ function RegisterEmployee() {
               <button
                 type="submit"
                 className="register-employee-submit btn d-flex align-items-center justify-content-center gap-2"
+                disabled={isSubmitting}
               >
-                Request registration
+                {isSubmitting ? 'Submitting request...' : 'Request registration'}
                 <ArrowRight size={18} />
               </button>
 

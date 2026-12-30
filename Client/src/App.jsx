@@ -20,7 +20,9 @@ import RegisterEmployee from './pages/auth/RegisterEmployee';
 import RegistrationPending from './pages/auth/RegistrationPending';
 
 import HRDashboard from './pages/hr/HRDashboard';
+import HRAttendance from './pages/hr/Attendance';
 import EmployeeDashboard from './pages/employee/EmployeeDashboard';
+import EmployeeAttendance from './pages/employee/Attendance';
 import ManagerDashboard from './pages/manager/ManagerDashboard';
 
 import DashboardLayout from './layouts/DashboardLayout.jsx';
@@ -34,6 +36,8 @@ function App() {
   const previousPath = useRef(location.pathname);
 
   const currentPath = location.pathname;
+  // Keep the existing route-transition direction behavior.
+  // eslint-disable-next-line react-hooks/refs
   const oldPath = previousPath.current;
 
   const registrationSubPages = [
@@ -56,7 +60,7 @@ function App() {
         <PageTransition key={location.pathname} direction={direction}>
           <Routes location={location}>
             {/* Default Route */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/" element={<Navigate to="/register" replace />} />
 
             {/* Public Routes */}
             <Route element={<PublicRoute />}>
@@ -81,24 +85,29 @@ function App() {
             <Route
               element={<ProtectedRoute allowedRoles={["HIRING_MANAGER"]} />}
             >
-              <Route element={<DashboardLayout />}>
+              <Route element={<DashboardLayout previousPath={oldPath} />}>
                 <Route path="/hr/dashboard" element={<HRDashboard />} />
+                <Route path="/hr/attendance" element={<HRAttendance />} />
               </Route>
             </Route>
 
             {/* Employee Dashboard */}
             <Route element={<ProtectedRoute allowedRoles={["EMPLOYEE"]} />}>
-              <Route element={<DashboardLayout />}>
+              <Route element={<DashboardLayout previousPath={oldPath} />}>
                 <Route
                   path="/employee/dashboard"
                   element={<EmployeeDashboard />}
+                />
+                <Route
+                  path="/employee/attendance"
+                  element={<EmployeeAttendance />}
                 />
               </Route>
             </Route>
 
             {/* Manager Dashboard */}
-            <Route element={<ProtectedRoute allowedRoles={["MANAGER"]} />}>
-              <Route element={<DashboardLayout />}>
+            <Route element={<ProtectedRoute allowedRoles={["TEAM_MANAGER"]} />}>
+              <Route element={<DashboardLayout previousPath={oldPath} />}>
                 <Route
                   path="/manager/dashboard"
                   element={<ManagerDashboard />}

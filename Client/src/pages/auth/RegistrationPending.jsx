@@ -1,5 +1,5 @@
 
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import {
   Clock3,
   ShieldCheck,
@@ -12,11 +12,12 @@ import {
   MailCheck,
 } from 'lucide-react';
 
-import { useTheme } from '../../context/ThemeContext.jsx';
+import { useTheme } from '../../context/useTheme.js';
 import './RegistrationPending.css';
 
 function RegistrationPending() {
   const { theme, toggleTheme } = useTheme();
+  const location = useLocation();
 
   return (
     <div className="registration-pending-wrapper">
@@ -110,9 +111,8 @@ function RegistrationPending() {
               <h2>Your request is pending.</h2>
 
               <p>
-                Thanks for registering with StaffSync. Your request
-                is waiting for approval from your organization's
-                HR/Admin team.
+                {location.state?.message ||
+                  "Thanks for registering with StaffSync. Your request is waiting for approval from your organization's HR/Admin team."}
               </p>
             </div>
 
