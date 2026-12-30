@@ -1,6 +1,6 @@
 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 import {
   Sun,
@@ -162,6 +162,10 @@ function Login() {
       <section className="login-main">
 
         <div className="login-topbar">
+
+          <Link to="/register" className="login-back">
+            Back
+          </Link>
 
           <span className="mobile-brand">
             StaffSync

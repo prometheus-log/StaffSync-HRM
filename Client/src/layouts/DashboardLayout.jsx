@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
-import { Menu, Bell } from 'lucide-react';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, Bell, ArrowLeft } from 'lucide-react';
 
 import { useAuth } from '../context/useAuth.js';
 import ThemeToggle from '../components/common/ThemeToggle.jsx';
@@ -15,9 +15,10 @@ const roleLabels = {
   TEAM_MANAGER: 'Manager',
 };
 
-function DashboardLayout() {
+function DashboardLayout({ previousPath }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
@@ -47,6 +48,15 @@ function DashboardLayout() {
   const roleLabel = roleLabels[user?.role] || 'Team Member';
 
   const userInitial = displayName.trim().charAt(0).toUpperCase() || 'S';
+  const rolePaths = {
+    HIRING_MANAGER: ['/hr/dashboard', '/hr/attendance'],
+    EMPLOYEE: ['/employee/dashboard', '/employee/attendance'],
+    TEAM_MANAGER: ['/manager/dashboard'],
+  };
+  const roleDefaultPath = rolePaths[user?.role]?.[0];
+  const backTarget = rolePaths[user?.role]?.includes(previousPath)
+    ? previousPath
+    : roleDefaultPath;
 
   return (
     <div className="dashboard-layout d-flex">
@@ -82,6 +92,17 @@ function DashboardLayout() {
         <header className="dashboard-topbar d-flex align-items-center justify-content-between px-3 px-md-4">
 
           <div className="d-flex align-items-center gap-3">
+
+            {backTarget && backTarget !== location.pathname && (
+              <button
+                type="button"
+                className="dashboard-back-button btn"
+                aria-label="Go back"
+                onClick={() => navigate(backTarget)}
+              >
+                <ArrowLeft size={19} />
+              </button>
+            )}
 
             {/* Mobile Menu Button */}
             <button

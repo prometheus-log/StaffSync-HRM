@@ -60,7 +60,7 @@ function App() {
         <PageTransition key={location.pathname} direction={direction}>
           <Routes location={location}>
             {/* Default Route */}
-            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/" element={<Navigate to="/register" replace />} />
 
             {/* Public Routes */}
             <Route element={<PublicRoute />}>
@@ -85,7 +85,7 @@ function App() {
             <Route
               element={<ProtectedRoute allowedRoles={["HIRING_MANAGER"]} />}
             >
-              <Route element={<DashboardLayout />}>
+              <Route element={<DashboardLayout previousPath={oldPath} />}>
                 <Route path="/hr/dashboard" element={<HRDashboard />} />
                 <Route path="/hr/attendance" element={<HRAttendance />} />
               </Route>
@@ -93,7 +93,7 @@ function App() {
 
             {/* Employee Dashboard */}
             <Route element={<ProtectedRoute allowedRoles={["EMPLOYEE"]} />}>
-              <Route element={<DashboardLayout />}>
+              <Route element={<DashboardLayout previousPath={oldPath} />}>
                 <Route
                   path="/employee/dashboard"
                   element={<EmployeeDashboard />}
@@ -107,7 +107,7 @@ function App() {
 
             {/* Manager Dashboard */}
             <Route element={<ProtectedRoute allowedRoles={["TEAM_MANAGER"]} />}>
-              <Route element={<DashboardLayout />}>
+              <Route element={<DashboardLayout previousPath={oldPath} />}>
                 <Route
                   path="/manager/dashboard"
                   element={<ManagerDashboard />}
