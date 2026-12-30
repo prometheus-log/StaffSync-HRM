@@ -7,6 +7,7 @@ const mongoose = require("mongoose");
 // Inhi models ki help se MongoDB mein documents create honge.
 const User = require("../models/User");
 const Organization = require("../models/Organization");
+const OrganizationSettings = require("../models/OrganizationSettings");
 
 // Bcrypt password hashing aur password verification ke liye use hota hai.
 const bcrypt = require("bcrypt");
@@ -22,15 +23,22 @@ const registerOrganization = async (request, response) => {
 
         // STEP 1: Request body se required data extract karna.
         // Frontend/Postman se name, companyName, email aur password aayenge.
-        const { name, companyName, email, password } = request.body;
+        const { name, companyName, email, password, workingHours } = request.body;
 
 
         // STEP 2: Required fields validation.
         // Agar koi bhi required field missing ya empty hai,
         // toh request reject karke 400 Bad Request return karenge.
-        if (!name || !companyName || !email || !password) {
+        if (
+            !name ||
+            !companyName ||
+            !email ||
+            !password ||
+            !workingHours?.startTime ||
+            !workingHours?.endTime
+        ) {
             return response.status(400).json({
-                message: "All fields are required!"
+                message: "Name, company name, email, password, and working hours are required!"
             });
         }
 
@@ -100,7 +108,8 @@ const registerOrganization = async (request, response) => {
             // Abhi ye database mein save nahi hua hai.
             const organization = new Organization({
                 name: companyName,
-                companyCode
+                companyCode,
+                workingHours
             });
 
             // Organization ko transaction session ke andar save karna.
@@ -120,6 +129,14 @@ const registerOrganization = async (request, response) => {
 
             // HR User ko bhi SAME transaction session mein save karna.
             await user.save({ session });
+
+            // STEP 9: Create default organization settings
+            const settings = new OrganizationSettings({
+                organization: organization._id,
+                weeklyOffDays: ["Sunday"]
+            });
+
+            await settings.save({ session });
 
 
             // STEP 9: Commit transaction.

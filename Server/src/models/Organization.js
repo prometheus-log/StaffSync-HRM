@@ -15,6 +15,23 @@ const organizationSchema =  new mongoose.Schema({
         trim:true,
 
     },
+
+    workingHours: {
+        startTime: {
+            type: String,
+            required: true
+        },
+        endTime: {
+            type: String,
+            required: true
+        }
+    },
+
+    workingDays: {
+        type: [String],
+        default: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"]
+    } 
+    
 },{ timestamps : true });
 
 module.exports = mongoose.model("Organization" , organizationSchema)
